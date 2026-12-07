@@ -1,26 +1,27 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[11pt,letterpaper]{article}
 
 \usepackage{iftex}
 \ifPDFTeX
-  \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
-  \usepackage{lmodern}
-  \usepackage{microtype}
-\else
-  \usepackage{lmodern}
 \fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
 \ifdefined\pdfinfoomitdate
   \pdfinfoomitdate=1
   \pdftrailerid{}
   \pdfsuppressptexinfo=-1
 \fi
 
-\usepackage[margin=0.92in]{geometry}
+\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,longtable}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{url}
 \usepackage{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\/\do-\do:\do.}
 
 \hypersetup{
   pdfauthor={},
@@ -76,7 +77,7 @@
 \newcommand{\Cfact}{C_{\mathrm{fact}}}
 \newcommand{\supp}{\mathrm{supp}}
 \newcommand{\wt}{\mathrm{wt}}
-\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\code}[1]{\textnormal{\ttfamily #1}}
 \newcommand{\ub}{\_\allowbreak}
 \emergencystretch=1.5em
 
@@ -93,11 +94,12 @@ the Odd-Cycle Chromatic Obstruction, and Post-ETH Cryptographic Boundaries}
 \maketitle
 
 \begin{abstract}
-Building directly upon OpenAI's deterministic $2^{O(s/\sqrt{\log s})}$-time, polynomial-space Boolean tensor network ($\sharpBTN$) contraction theorem (Appendix~D, Theorem~D.1 of~\cite{Ope26ETH}) and the Bailey-FFT factoring-to-$\BTN$ reductions of Akshima et~al.~\cite{Akshima26} and Shunia~\cite{Shunia26}, we deliver four tightly coupled advances spanning formal verification, algebraic complexity, $p$-adic combinatorics, and post-ETH cryptography. All subexponential complexity improvements proved here are strictly asymptotic and pose zero practical threat to RSA or standardized post-quantum cryptosystems: our machine-checked Lean~4 recursion activates at the galactic threshold $s_0 = 2^{2^{22}}$ with explicit formal constants $\Cdone = 50{,}000$ and $\Cfact = 350{,}010$, while our tightened analytic factoring exponents $696.25\,d/\sqrt{\log_2 d}$ (at degree exponent $\delta_0 = 1/10$) and $440.35\,d/\sqrt{\log_2 d}$ (at $\delta_0 = 1/4$) overtake unconditional $2^{d/2}$ only for $\log_2 d > 1.939 \times 10^6$ and $\log_2 d > 7.756 \times 10^5$, respectively.
+Building on OpenAI's deterministic $2^{O(s/\sqrt{\log s})}$-time, poly-space $\sharpBTN$ contraction theorem (Theorem~D.1~\cite{Ope26ETH}) and the factoring $\BTN$s of Akshima et~al.~\cite{Akshima26} and Shunia~\cite{Shunia26}, we prove four results in Lean~4 verification, $p$-adic combinatorics, and post-ETH cryptography. All speedups are strictly asymptotic with zero threat to RSA or NIST PQC: our Lean~4 recursion activates at $s_0 = 2^{2^{22}}$ ($\Cdone = 50{,}000$, $\Cfact = 350{,}010$), and our analytic exponents $696.25\,d/\sqrt{\log_2 d}$ ($\delta_0 = 1/10$) and $440.35\,d/\sqrt{\log_2 d}$ ($\delta_0 = 1/4$) beat $2^{d/2}$ only for $\log_2 d > 1.939 \times 10^6$ and $7.756 \times 10^5$.
 
-First, we report the first unconditional, kernel-checked Lean~4.36.0 formalization of OpenAI Theorem~D.1 and deterministic $2^{O(d/\sqrt{\log_2 d})}$-time, polynomial-space integer factoring (\code{unconditional-subexp-factoring-lean}, $17$ files, $19{,}223$ lines of code, $6{,}638$ build jobs, $47/47$ flagship theorems depending solely on \code{[propext, Classical.choice, Quot.sound]}), using an oracle-free, multigraph-safe, DFS stack-aware metered cost specification (\code{peakBits} $\le 64(s+1)^6$ for $\sharpBTN$ and $\le 16{,}777{,}216\,d^6$ for factoring across all $d \ge 2$). Second, we construct a pure $2$-layer complete-bipartite Fourier-Carry parsimonious factoring $\BTN$ of size $6.00\,d + O(d^{2/5})$ edges ($183.3\times$ smaller than Shunia's $1100(d+1)$ bipartite bound, eliminating all external pin, inverse-FFT, carry-chain, subdivision, and $1 < p < N$ vertices), together with a Lean-certified low-degree schedule ($< 6.02\,d$ edges, $\maxDeg \le 14\,d^{3/4}\sqrt{\log_2 d}$, multiplicity $w \le 10\sqrt{d}\log_2 d$) that pairs with our generalized $\delta_0 = 1/4$ Theorem~D.1 analysis to reach $440.35\,d/\sqrt{\log_2 d}$ ($56{,}333\times$ tighter than Shunia combined with published~\cite{Ope26ETH}). Third, we discover and prove the \emph{Odd-Cycle Chromatic Obstruction}: although $p = 5$ uniquely minimizes the single-target-mode $p$-adic $M$-matrix linear program ($\cpadic(5) = \frac{15}{8}\log_2 5 \approx 4.3536 < 6 = \cpadic(2)$), every odd prime $p \ge 3$ forces $\chi(C_p) = 3$ and hence $\mpkt - 1 \ge 2$ target-group modes per tile, imposing a $2\times$ mode penalty ($2\,\cpadic(p) > 6$) that keeps $\ZZ_{(2)}$ optimal for exact $\sharpBTN$ over $\ZZ$, while characteristic-$2$ involutions admit our new $\mpkt = 2$ Tensor-Product Binary Packet Code over $\FF_8[u]$. Combined with a sharp multigraph multiplicity dichotomy for deterministic $2t$-moment packing and Bellman-optimal H\"older depth scheduling at integer $r' = 54$, this tightens published $\Cdone = 22{,}551.05$ to $\Cdone = 116.04$ (bounded multiplicity $m_{uv} \le s^{4/5 - \varepsilon}$, $194.3\times$) and $164.11$ (universal multigraphs, $137.4\times$) over $\ZZ_{(2)}$ for exact $\sharpBTN$, and to $70.33$ ($320.6\times$) and $99.46$ ($226.7\times$) over $\FF_8[u]$ for $\ParityBTN$. Fourth, we map $16$ NIST-2026 post-quantum primitives across a four-bucket structural dichotomy, proving an $\alpha < 19/9$ bounded-description nonlinear $\BTN$ counting barrier, connecting unrestricted nonlinear $\BTN$ lower bounds to Valiant~(1977), and carefully qualifying Classic McEliece via binary Goppa code entropy $O(N \log N)$ and Goppa pseudorandomness.
+First, we give the first unconditional Lean~4.36.0 formalization of Theorem~D.1 and deterministic $2^{O(d/\sqrt{\log_2 d})}$-time, poly-space factoring for all $d \ge 2$ ($17$ files, $19{,}223$ LOC, standard axioms only, oracle-free; \url{https://github.com/jonashertner/unconditional-subexp-factoring-lean}). Second, our pure $2$-layer $6.00\,d + O(d^{2/5})$ Fourier-Carry factoring $\BTN$ ($183.3\times$ smaller than Shunia) reaches $440.35\,d/\sqrt{\log_2 d}$ ($56{,}333\times$ tighter). Third, we prove the \emph{Odd-Cycle Chromatic Obstruction} ($\chi(C_p)=3 \implies \mpkt - 1 \ge 2$ for odd $p \ge 3$), showing why $\ZZ_{(2)}$ beats odd primes for exact $\sharpBTN$ despite $p = 5$ minimizing the single-target $M_p$-LP, while our $\mpkt = 2$ Tensor-Product Code over $\FF_8[u]$ optimizes $\ParityBTN$; with multigraph $2t$-moment packing ($r'=54$), $\Cdone$ drops from $22{,}551.05$ to $116.04$/$164.11$ ($\ZZ_{(2)}$) and $70.33$/$99.46$ ($\FF_8[u]$). Fourth, we classify $16$ NIST-2026 PQC schemes, prove an $\alpha < 19/9$ nonlinear $\BTN$ barrier linked to Valiant~(1977), and qualify Classic McEliece via Goppa pseudorandomness.
 \end{abstract}
 
+\newpage
 \tableofcontents
 
 \section{Introduction, Prior Art, and Summary of Results}
@@ -133,15 +135,15 @@ Before stating our theorems, we emphasize their strictly complexity-theoretic sc
 \subsection{Summary of Main Results and Lean-vs-Analytic Scope}
 \label{sec:summary}
 
-Table~\ref{tab:scope} delineates cleanly what is machine-checked unconditionally in Lean~4.36.0, what is proved analytically on paper, and what is additionally confirmed by live executable Python verification.
+Table~\ref{tab:scope} delineates cleanly what is machine-checked unconditionally in our live Lean~4.36.0 repository (\url{https://github.com/jonashertner/unconditional-subexp-factoring-lean}, release \code{v1.0.0}), what is proved analytically on paper, and what is additionally confirmed by live executable Python verification.
 
 \begin{table}[htbp]
 \centering
-\caption{Exact provenance and verification scope of the main results in Paper~C.}
+\caption{Exact provenance and verification scope of the main results in this work.}
 \label{tab:scope}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}p{4.1cm} @{}}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{4.3cm} @{}}
 \toprule
 \textbf{Result / Theorem} & \textbf{Verification Tier} & \textbf{Key Quantitative Statement} & \textbf{Scope / Explicit Caveat} \\
 \midrule
@@ -295,7 +297,7 @@ where $M_{p,\mathrm{fin}}(u, a)$ is the $u \times u$ upper-triangular $M$-matrix
   \bigl(M_{p,\mathrm{fin}}(u, a)\bigr)_{i,j} \;=\;
   \begin{cases}
     0 & \text{if } j < i,\\
-    \displaystyle \sum_{k=1}^{a - i - 1} \frac{k(p-1)}{p^{k+1}} + \frac{a-i}{2 p^{a-i}} & \text{if } j = i,\\
+    \displaystyle \sum_{k=1}^{a - i - 1} \frac{k(p-1)}{p^{k+1}} & \text{if } j = i,\\
     \displaystyle -\frac{(j - i)(p-1)}{p^{j - i + 1}} & \text{if } i < j < u.
   \end{cases}
 \]
@@ -364,7 +366,7 @@ To stress-test every algebraic identity and edge case of Appendix~D.4 before for
 \textbf{Benchmark Suite / Instance} & \textbf{$M$} & \textbf{Ring / Setup} & \textbf{Verified Invariants} & \textbf{Brute} & \textbf{Thm~D.1} \\
 \midrule
 Random nonlinear + multi-edges + isolated & $10$ & $p=2$ ($P_0=14$) \& $p=5$ ($P_0=7$) & Multi-edges, deg-$0$ vertices, Eq.~(D.12) & $13{,}998$ & $13{,}998$ \\
-Truncated ring $\OO_P[V]/(V^3)$ ($\ell = 3$) & $12$ & $p=2$ ($\bmod 2^{14}$) \& $p=5$ ($\bmod 5^7$) & Full $A_{P,3}$ convolution, $\deg \le 36/48$ & exact vec & exact match \\
+Truncated ring $\OO_P[V]/(V^3)$ ($\ell = 3$) & $12$ & $p=2$ $\pmod{2^{14}}$ \& $p=5$ $\pmod{5^7}$ & Full $A_{P,3}$ convolution, $\deg \le 36/48$ & exact vec & exact match \\
 Random nonlinear depth-$1$ & $14$ & $p=2$ ($P_0=16$) \& $p=5$ ($P_0=8$) & $\deg \le 42/56$, $[z^{\deg+1}]F = 0$ & $18{,}864$ & $18{,}864$ \\
 Depth-$2$ recursion ($133{,}729$ / $527{,}905$ calls) & $4$ & $p=2$ \& $p=5$, depth~$2$ & Canonical lifting $P_0 < p_{t_0} < p_{t_1}$ & $81$ / $33$ & $81$ / $33$ \\
 Multi-level $p=2$ ($a=2, \Lpkt=4, u=2$) & $6$ & $p=2$, $i \in \{0,1\}$, $b \ge 1$ modes & Exact Eq.~(D.12) \& Eq.~(D.16) $=$ Eq.~(D.8) & $176$ & $176$ \\
@@ -376,7 +378,7 @@ $(2,1)$-QCSD ($4$ syndromes, $13$ \& $19$ edges) & $13, 19$ & $p=2$ ($P_0=8$) \&
 \end{tabular}
 \end{table}
 
-\section{The Pure \texorpdfstring{$2$-Layer $6.00\,d + O(d^{2/5})$}{2-Layer 6.00 d + O(d\^{}(2/5))} Fourier-Carry Factoring Network}
+\section{The Pure \texorpdfstring{$2$-Layer $6.00\,d + O(d^{2/5})$}{2-Layer 6.00 d + O(d\^{}(2/5))} Fourier-Carry Factoring BTN}
 \label{sec:fourier-carry}
 
 \subsection{From Shunia's \texorpdfstring{$1100(d+1)$}{1100(d+1)} and Merged-Transpose Bailey's \texorpdfstring{$22\,d$}{22 d} to \texorpdfstring{$6.00\,d$}{6.00 d}}
@@ -386,13 +388,13 @@ To factor a $d$-bit integer $N$ ($2^{d-1} \le N < 2^d$), Akshima et~al.~\cite{Ak
 
 Even so, \code{MergedBaileyBTN} retained seven edge families totaling $22\,d$: $\mathrm{Pin}_a$ ($1d$), $\mathrm{Pin}_b$ ($1d$), $\mathrm{Fwd}_1(a) \to M$ ($4d$), $\mathrm{Fwd}_1(b) \to M$ ($4d$), $M \to \mathrm{Inv}_2$ ($4d$), $\mathrm{Inv}_2 \to \mathrm{Carry}$ ($6d$), and $\mathrm{CarryChain}$ ($2d$). We now collapse all seven families into a \emph{pure $2$-layer complete bipartite graph} of diameter~$2$ with \textbf{only three edge streams} totaling $6.00\,d + O(d^{2/5})$ edges: zero pin vertices, zero inverse-FFT vertices, zero carry-chain vertices, zero subdivision vertices, and zero $1 < p < N$ inequality chains.
 
-\subsection{Three Algebraic Compressions and Composite Fermat-Ring DFT Bijectivity}
+\subsection{Three Algebraic Compressions and Fermat-Ring DFT Bijectivity}
 \label{sec:three-compressions}
 
 Let $d \ge 3$ and $2^{d-1} \le N < 2^d$. Our $2$-layer Fourier-Carry construction rests on three exact algebraic ingredients:
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-  \item \emph{Bit-length partitioning ($j \in \{1, \dots, d-2\}$):} Every nontrivial divisor $1 < a < N$ of $N$ satisfies $2 \le a \le \lfloor N/2 \rfloor < 2^{d-1}$, so $j = \lfloor \log_2 a \rfloor$ lies in $\{1, \dots, d-2\}$. Conversely, restricting to $2^j \le a < 2^{j+1}$ with $j \in \{1,\dots,d-2\}$ automatically enforces $1 < a < N$ with zero comparison chain, and every cofactor $b = N/a$ strictly satisfies $0 \le b < 2^{d-j}$, so $ab < 2^{d+1}$. This halves the transform bit-width $Lk$ from $2d$ to $d$, halving $Lw$ from $4d$ to $2d$. Given $L = 2^\mu = L_1 L_2$ ($\mu \ge 2$, $L_1 = 2^{\lfloor \mu/2 \rfloor}$, $L_2 = 2^{\lceil \mu/2 \rceil}$) and any integer limb width $k \ge 1$ satisfying $d \le L k$, let $L_a = 1 + \lfloor j/k \rfloor$ and $L_b = \lceil (d - j)/k \rceil$. Because $\lfloor j/k \rfloor + \lceil (d - j)/k \rceil \le \lceil d/k \rceil \le L$, we always have
+  \item \emph{Bit-length partitioning ($j \in \{1, \dots, d-2\}$):} Every nontrivial divisor $1 < a < N$ of $N$ satisfies $2 \le a \le \lfloor N/2 \rfloor < 2^{d-1}$, so $j = \lfloor \log_2 a \rfloor$ lies in $\{1, \dots, d-2\}$. Conversely, restricting to $2^j \le a < 2^{j+1}$ with $j \in \{1,\dots,d-2\}$ automatically enforces $1 < a < N$ with zero comparison chain, and every cofactor $b = N/a$ strictly satisfies $0 \le b < 2^{d-j}$, so $ab < 2^{d+1}$. This halves the transform bit-width $Lk$ from $2d$ to $d$, halving $Lw$ from $4d$ to $2d$. Given $L = 2^\mu = L_1 L_2$ ($\mu \ge 2$, $L_1 = 2^{\lceil \mu/2 \rceil}$, $L_2 = 2^{\lfloor \mu/2 \rfloor}$) and any integer limb width $k \ge 1$ satisfying $d \le L k$, let $L_a = 1 + \lfloor j/k \rfloor$ and $L_b = \lceil (d - j)/k \rceil$. Because $\lfloor j/k \rfloor + \lceil (d - j)/k \rceil \le \lceil d/k \rceil \le L$, we always have
   \begin{equation}
   \label{eq:LaLb}
     L_a + L_b - 1 \;\le\; L,
@@ -725,8 +727,8 @@ where $K_{\mathrm{HR}} = \pi\sqrt{2/3}/\ln 2 \approx 3.700657$ and $\mathcal{H}(
 \caption{Audited universal, bounded-multiplicity, and low-degree contraction constants $\Cdone$ in $2^{(\Cdone + o(1))s/\sqrt{\log_2 s}}$ (computed from Eq.~\eqref{eq:CD1-master} and compared against published OpenAI~\cite[Appendix~D.4]{Ope26ETH} $\Cdone = 22{,}551.05$).}
 \label{tab:cd1}
 \scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.0cm} c c c c c c c c >{\raggedright\arraybackslash}p{2.1cm} @{}}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.2cm} c c c c c c c c >{\raggedright\arraybackslash}p{2.2cm} @{}}
 \toprule
 \textbf{Regime / Configuration} & $\OO$ & $\eta$ & $k$ & $\mpkt$ & $r'$ & $\alpha_D$ & \textbf{$\Cdone$} & \textbf{vs.\ Pub.} & \textbf{Status} \\
 \midrule
@@ -756,13 +758,13 @@ $\FF_4[u]$ Tensor-Product (bdd-mult) & $\FF_4[u]$ & $1$ & $2$ & $2$ & $54$ & $1/
 Note why an unguarded substitution of $\mpkt - 1 = 1$ for $\ZZ_{(3)}$ would have appeared to produce $\Cdone = 100.52$ (and $63.58 \times 6 = 381.46\,d/\sqrt{\log_2 d}$ at $\delta_0 = 1/4$): Theorem~\ref{thm:odd-cycle} proves that $\mpkt - 1 \ge 2$ is mandatory for every odd prime, multiplying $\ZZ_{(3)}$'s true $\Cdone$ by $\sqrt{2}$ (to $142.16$ / $201.05$) and establishing $\ZZ_{(2)}$ ($696.25\,d/\sqrt{\log_2 d}$ at $\delta_0 = 1/10$, and $440.35\,d/\sqrt{\log_2 d}$ at $\delta_0 = 1/4$) as the true airtight exact-counting optimum.
 \end{remark}
 
-\section{Complete \texorpdfstring{$16$-Primitive}{16-Primitive} NIST-2026 Post-Quantum Cryptography Dichotomy and the \texorpdfstring{$\alpha < 19/9$}{alpha < 19/9} Nonlinear Barrier}
+\section{Complete \texorpdfstring{$16$-Primitive}{16-Primitive} NIST-2026 PQC Dichotomy and the \texorpdfstring{$\alpha < 19/9$}{alpha < 19/9} Nonlinear Barrier}
 \label{sec:pqc}
 
 \subsection{Four-Bucket Structural Taxonomy of \texorpdfstring{$16$}{16} NIST-2026 PQC Primitives}
 \label{sec:pqc-table}
 
-To chart the exact post-ETH complexity landscape for modern cryptography without hype, we classify all $16$ major NIST-2026 post-quantum primitives into four sharp structural buckets (Table~\ref{tab:pqc}):
+To chart the exact post-ETH complexity landscape for modern cryptography without hype, we classify all $16$ major NIST-2026 post-quantum primitives into four sharp structural buckets (Table~\ref{tab:pqc}); for module schemes with public matrix $A \in R_q^{K \times L}$, we write $(K, L)$ for the module dimensions and $r = \max(K, L)$ for the module rank:
 \begin{itemize}[leftmargin=2em,itemsep=1pt]
   \item \textbf{Bucket~A (Algebraic Ring/Module Lattices, $O(n)$ bipartite $\BTN$s):} Fixed-rank, constant-modulus (or splitting polynomial prime) ring/module schemes admit deterministic $2^{O(n/\sqrt{\log n})}$-time, $\poly(n)$-space solvers via our Merged-Transpose and Pin-Elimination FFT $\BTN$s. We explicitly credit Olejnik~\cite{Olejnik26}, Smart~\cite{Smart26}, and Akshima et~al.~\cite[Appendix~C]{Akshima26} for prime-$q$ Ring-LWE / Module-LWE / Ring-LPN; our new constructions extend the umbrella to non-prime power-of-$2$ NTRU-HPS/HRSS ($q = 2^t$), direct single-pass NTRU Prime ($\ZZ_{4591}[X]/(X^p - X - 1)$), SABER (Module-LWR, $q = 2^{13}$), worst-case $L_2$ Ring/Module-SIS, and FN-DSA (Falcon, $6.00\,n d$ via $2$-adic Nussbaumer).
   \item \textbf{Bucket~B (Parameter-Regime Sensitive: HQC, BIKE, and FAEST):} For $(2,1)$-QCSD, our decoupled $3$-adic $\BTN$ ($12.00\,n$ edges with pin elimination; $13.00\,n$ with pins) beats $2^{\Theta(n)}$ Information-Set Decoding (ISD) in the \emph{NP-complete constant-relative-weight regime} $w = \delta n$~\cite{WWW26}, whereas standardized HQC and BIKE scale $w = \Theta(\sqrt{n})$, where classical ISD already runs in $2^{O(\sqrt{n})} \ll 2^{O(n/\sqrt{\log n})}$. For FAEST (symmetric OWF with $R$ rounds of $O(n)$-gate bounded-width S-boxes and linear-size diffusion), $O(Rn)$ edges yield $2^{O(Rn/\sqrt{\log(Rn)})}$, which is subexponential iff $R = o(\sqrt{\log n})$.
@@ -772,11 +774,11 @@ To chart the exact post-ETH complexity landscape for modern cryptography without
 
 \begin{table}[htbp]
 \centering
-\caption{Zero-hype structural classification of $16$ NIST-2026 PQC primitives ($d = \lceil \log_2 q \rceil$; all crossovers are strictly galactic and pose zero practical threat to standardized parameters).}
+\caption{Zero-hype structural classification of $16$ NIST-2026 PQC primitives ($d = \lceil \log_2 q \rceil$; for module schemes with public matrix $A \in R_q^{K \times L}$, $(K, L)$ denotes the module dimensions and $r = \max(K, L)$ the module rank; all crossovers are strictly galactic and pose zero practical threat to standardized parameters).}
 \label{tab:pqc}
 \scriptsize
-\setlength{\tabcolsep}{2.8pt}
-\begin{tabular}{@{} c >{\raggedright\arraybackslash}p{2.5cm} c >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.5cm} @{}}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{} c >{\raggedright\arraybackslash}p{2.5cm} c >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{4.7cm} @{}}
 \toprule
 \# & \textbf{Primitive} & \textbf{Bkt} & \textbf{Bipartite $\BTN$} & \textbf{Post-ETH Asymptotic Status} & \textbf{Honest Scope / Qualification} \\
 \midrule
@@ -846,7 +848,7 @@ It is essential \emph{not} to conflate uniform random dense linear codes with bi
 \subsection{Headline Kernel-Verified Theorems}
 \label{sec:lean-theorems}
 
-Our standalone Lean~4.36.0 repository \code{unconditional-subexp-factoring-lean} ($17$ Lean files, $19{,}223$ LOC, $6{,}638$ build jobs, \code{warningAsError = true}, \code{autoImplicit = false}, \code{warn.sorry = true}) unconditionally formalizes the complete chain from \code{UnramifiedRing} through OpenAI~\cite[Appendix~D.4]{Ope26ETH} Theorem~D.1 ($p = 2, r = 64$) and the $6.00\,d$ Fourier-Carry $\BTN$ to deterministic $2^{O(d/\sqrt{\log_2 d})}$-time, polynomial-space integer factoring. All four headline kernel theorems hold with zero placeholders and zero external assumptions:
+Our standalone Lean~4.36.0 repository \code{unconditional-subexp-factoring-lean} (public release \code{v1.0.0} at \url{https://github.com/jonashertner/unconditional-subexp-factoring-lean}; $17$ Lean files, $19{,}223$ LOC, $6{,}638$ build jobs, \code{warningAsError = true}, \code{autoImplicit = false}, \code{warn.sorry = true}) unconditionally formalizes the complete chain from \code{UnramifiedRing} through OpenAI~\cite[Appendix~D.4]{Ope26ETH} Theorem~D.1 ($p = 2, r = 64$) and the $6.00\,d$ Fourier-Carry $\BTN$ to deterministic $2^{O(d/\sqrt{\log_2 d})}$-time, polynomial-space integer factoring. All four headline kernel theorems hold with zero placeholders and zero external assumptions:
 
 \begin{theorem}[Lean~4 Headlines in \code{ThmD1Main} and \code{UnconditionalFactoring}]
 \label{thm:lean-headlines}
@@ -889,7 +891,7 @@ To combine mathematical transparency with rigorous complexity accounting, every 
 \subsection{Complete \texorpdfstring{$17$-File}{17-File} Module Map and Kernel Axiom Audit}
 \label{sec:module-map}
 
-Table~\ref{tab:lean-map} inventories all $17$ files ($19{,}223$ LOC) of \code{unconditional-subexp-factoring-lean}. Running \code{lake build} completes $6{,}638$ jobs with zero warnings, and running \code{\#print axioms} across all $47$ flagship theorems in the repository returns strictly a subset of \code{[propext, Classical.choice, Quot.sound]}, with zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native\ub decide}, \code{unsafe}, \code{implemented\ub by}, \code{@[extern]}, \code{maxHeartbeats}, or \code{set\ub option}. Concrete non-degenerate intended-domain \code{private example} witnesses are included in-file across all core modules (including \code{recGuard} at $s_0$, \code{contractBTN} on a $2$-edge matching, \code{fourierCarryFactorBTN} on $N = 15$, and \code{deterministicFactor} on $N = 15$ and $N = 7$).
+Table~\ref{tab:lean-map} inventories all $17$ files ($19{,}223$ LOC) of \code{unconditional-\allowbreak subexp-\allowbreak factoring-\allowbreak lean} (release \code{v1.0.0} at \url{https://github.com/jonashertner/unconditional-subexp-factoring-lean}). Running \code{lake build} completes $6{,}638$ jobs with zero warnings, and running \code{\#print axioms} across all $47$ flagship theorems in the repository returns strictly a subset of \code{[propext, Classical.choice, Quot.sound]}, with zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native\ub decide}, \code{unsafe}, \code{implemented\ub by}, \code{@[extern]}, \code{maxHeartbeats}, or \code{set\ub option}. Concrete non-degenerate intended-domain \code{private example} witnesses are included in-file across all core modules (including \code{recGuard} at $s_0$, \code{contractBTN} on a $2$-edge matching, \code{fourierCarryFactorBTN} on $N = 15$, and \code{deterministicFactor} on $N = 15$ and $N = 7$).
 
 \begin{table}[htbp]
 \centering
@@ -897,7 +899,7 @@ Table~\ref{tab:lean-map} inventories all $17$ files ($19{,}223$ LOC) of \code{un
 \label{tab:lean-map}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{6.5cm} r >{\raggedright\arraybackslash}p{7.8cm} @{}}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{6.5cm} r >{\raggedright\arraybackslash}p{8.4cm} @{}}
 \toprule
 \textbf{Lean~4.36.0 Module} & \textbf{LOC} & \textbf{Formally Verified Mathematical Content} \\
 \midrule
@@ -926,24 +928,26 @@ Table~\ref{tab:lean-map} inventories all $17$ files ($19{,}223$ LOC) of \code{un
 \end{tabular}
 \end{table}
 
+\clearpage
 \subsection{Open Problems}
 \label{sec:open-problems}
 
 Three crisp open directions emerge directly from our formal and analytic results:
-\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
   \item \emph{Breaking the univariate $2^{O(s/\sqrt{\log s})}$ barrier:} Theorem~\ref{thm:padic-lp} proves that every univariate $p$-adic Hermite recovery of $F(0)$ from $F(t + \alpha z)$ obeys the lower bound $B_p^*(u) = \Omega(1/u)$, locking univariate Cauchy deformations at $2^{\Omega(s/\sqrt{\log s})}$. Escaping $\sqrt{\log s}$ appears to require multivariate or higher-genus $p$-adic deformations, or auxiliary polynomial-vanishing methods analogous to the $p$-adic determinant method.
   \item \emph{Closing the formal-vs-analytic constant gap and RAM refinement:} Formalizing our Bellman-optimal $r' = 54$ schedule, $2t$-moment packing, and low-degree $\delta_0 = 1/4$ parameter schedule inside Lean~4 would lower the machine-checked constants from $\Cdone = 50{,}000$ and $\Cfact = 350{,}010$ toward our analytic records ($116.04$ and $440.35$), while refining \code{MeteredResult} to a verified executable RAM/TM cost semantics would remove the remaining cost-model trust boundary.
   \item \emph{Unrestricted nonlinear $\BTN$ lower bounds:} By Theorem~\ref{thm:nonlinear-bridge}(2), separating dense unstructured cryptography (Classic McEliece, FrodoKEM, MAYO/UOV) from $O(N)$-edge unrestricted nonlinear $\BTN$s is as hard as proving superlinear Boolean circuit lower bounds $f \notin \mathrm{SIZE}(O(N))$, whereas tightening bounded-description lower bounds near the sharp $\alpha = 19/9$ threshold remains an accessible intermediate target.
 \end{enumerate}
 
-{\small
+{\footnotesize
 \begin{thebibliography}{99}
-\setlength{\itemsep}{2pt}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
 
 \bibitem{Akshima26}
 Akshima, R.~Bacho, Y.-H.~Huang, E.~Kiltz, A.~Nishaburi, S.~Nooripoor, N.~Tittelbach, and E.~Wiedijk.
 \newblock A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm.
-\newblock Version~1.0, Ruhr University Bochum and Max Planck Institute for Security and Privacy, 2~December~2026 (\code{bochum-crypto/subexponential-ecdl}).
+\newblock Version~1.0, Ruhr University Bochum and Max Planck Institute for Security and Privacy, 2~December~2026 (\url{https://github.com/bochum-crypto/subexponential-ecdl}).
 
 \bibitem{Bailey90}
 D.~H. Bailey.
@@ -993,17 +997,17 @@ P.~Raghavan.
 \bibitem{RudichRousseau26}
 I.~Rudich and L.-M.~Rousseau.
 \newblock Deterministic Factoring in Time $N^{o(1)}$.
-\newblock Polytechnique Montr\'eal, \code{hexagon:2610.00600v1}, October~2026.
+\newblock Polytechnique Montr\'eal, \url{hexagon:2610.00600v1}, October~2026.
 
 \bibitem{Shunia26}
 J.~M. Shunia.
 \newblock An Improved Subexponential Bound for Deterministic Integer Factorization.
-\newblock \code{hexagon:2610.00711v1}, 30~October~2026.
+\newblock Preprint \url{hexagon:2610.00711v1}, 30~October~2026.
 
 \bibitem{Smart26}
 N.~P. Smart.
 \newblock Conditional Subexponential Attacks on Structured Learning with Errors: Tensor Encodings, Noise Distributions, and Comparisons with Lattice Reduction.
-\newblock Manuscript (\code{nigelsmart.github.io/Sub-Exp-LWE/main.pdf}), 21~November~2026.
+\newblock Manuscript, 21~November~2026 (\url{https://nigelsmart.github.io/Sub-Exp-LWE/main.pdf}).
 
 \bibitem{Val77}
 L.~G. Valiant.
