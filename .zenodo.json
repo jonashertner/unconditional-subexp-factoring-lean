@@ -1,0 +1,30 @@
+{
+  "upload_type": "software",
+  "access_right": "open",
+  "title": "unconditional-subexp-factoring-lean (v1.0.3): Unconditional Lean 4.36.0 Formalization of OpenAI Theorem D.1, 2^{O(d/sqrt(log d))} Poly-Space Factoring, 6d Fourier-Carry BTN, and Companion Manuscript",
+  "creators": [
+    {
+      "name": "Hertner, Jonas",
+      "affiliation": "Independent researcher, Zurich, Switzerland"
+    }
+  ],
+  "description": "First unconditional, kernel-checked Lean 4.36.0 formalization of OpenAI Appendix D Theorem D.1 and deterministic 2^{O(d/sqrt(log_2 d))}-time, polynomial-space integer factoring across all d >= 2 (17 Lean files, 19,223 LOC, 6,638 build jobs, 47/47 flagship theorems strictly [propext, Classical.choice, Quot.sound], zero sorry/admit/axiom/native_decide), accompanied by the camera-ready 28-page manuscript covering the 6.00 d + O(d^{2/5}) pure 2-layer Fourier-Carry factoring BTN, the Odd-Cycle Chromatic Obstruction and F_8[u] Tensor-Product Packet Code, tightened C_D1 records, and a 16-primitive NIST-2026 PQC dichotomy. Strictly asymptotic complexity results with zero practical threat to RSA or NIST PQC. Code license: Apache-2.0; manuscript license: CC BY 4.0.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "integer factorization",
+    "Boolean tensor networks",
+    "OpenAI Theorem D.1",
+    "p-adic Cauchy kernel",
+    "tapered Hermite interpolation",
+    "Odd-Cycle Chromatic Obstruction",
+    "post-quantum cryptography",
+    "Lean 4 formalization"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jonashertner/unconditional-subexp-factoring-lean",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

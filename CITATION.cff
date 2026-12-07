@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or companion manuscript, please cite it as below."
+type: software
+title: "Unconditional Subexponential Deterministic Factoring in Lean 4: Self-Contained p-Adic BTN Contraction, a 6d Fourier-Carry Network, the Odd-Cycle Chromatic Obstruction, and Post-ETH Cryptographic Boundaries"
+version: "1.0.3"
+date-released: "2026-12-07"
+license: Apache-2.0
+repository-code: "https://github.com/jonashertner/unconditional-subexp-factoring-lean"
+authors:
+  - family-names: "Hertner"
+    given-names: "Jonas"
+    affiliation: "Independent researcher, Zurich, Switzerland"
+    email: "jonashertner@pm.me"
+keywords:
+  - "integer factorization"
+  - "Boolean tensor networks"
+  - "OpenAI Theorem D.1"
+  - "p-adic Cauchy kernel"
+  - "tapered Hermite interpolation"
+  - "Odd-Cycle Chromatic Obstruction"
+  - "post-quantum cryptography"
+  - "Lean 4 formalization"
