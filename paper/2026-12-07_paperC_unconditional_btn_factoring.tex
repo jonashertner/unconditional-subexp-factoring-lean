@@ -85,7 +85,7 @@
 \large Self-Contained $p$-Adic BTN Contraction, a $6d$ Fourier-Carry Network,\\
 the Odd-Cycle Chromatic Obstruction, and Post-ETH Cryptographic Boundaries}
 
-\author{Jonas Hertner\thanks{Independent researcher, Zurich, Switzerland. Transparent AI-collaboration disclosure (HexagonMath provenance standard): portions of the mathematical exploration, Python verification scripts, adversarial referee auditing, Lean~4 proof engineering, and manuscript drafting were developed interactively with AI research assistants under the author's direction; every formal theorem in Section~\ref{sec:lean} is independently checked by the Lean~4.36.0 kernel against standard axioms only.}}
+\author{Jonas Hertner\thanks{Transparent AI-collaboration disclosure (HexagonMath provenance standard): portions of the mathematical exploration, Python verification scripts, adversarial referee auditing, Lean~4 proof engineering, and manuscript drafting were developed interactively with AI research assistants under the author's direction; every formal theorem in Section~\ref{sec:lean} is independently checked by the Lean~4.36.0 kernel against standard axioms only.}\\{\small Independent researcher, Zurich, Switzerland}\\{\small\href{mailto:jonashertner@pm.me}{\texttt{jonashertner@pm.me}}}}
 
 \date{7~December~2026}
 
@@ -135,7 +135,7 @@ Before stating our theorems, we emphasize their strictly complexity-theoretic sc
 \subsection{Summary of Main Results and Lean-vs-Analytic Scope}
 \label{sec:summary}
 
-Table~\ref{tab:scope} delineates cleanly what is machine-checked unconditionally in our live Lean~4.36.0 repository (\url{https://github.com/jonashertner/unconditional-subexp-factoring-lean}, release \code{v1.0.0}), what is proved analytically on paper, and what is additionally confirmed by live executable Python verification.
+Table~\ref{tab:scope} delineates cleanly what is machine-checked unconditionally in our live Lean~4.36.0 repository (\url{https://github.com/jonashertner/unconditional-subexp-factoring-lean}, release \code{v1.0.2}), what is proved analytically on paper, and what is additionally confirmed by live executable Python verification.
 
 \begin{table}[htbp]
 \centering
@@ -848,7 +848,7 @@ It is essential \emph{not} to conflate uniform random dense linear codes with bi
 \subsection{Headline Kernel-Verified Theorems}
 \label{sec:lean-theorems}
 
-Our standalone Lean~4.36.0 repository \code{unconditional-subexp-factoring-lean} (public release \code{v1.0.0} at \url{https://github.com/jonashertner/unconditional-subexp-factoring-lean}; $17$ Lean files, $19{,}223$ LOC, $6{,}638$ build jobs, \code{warningAsError = true}, \code{autoImplicit = false}, \code{warn.sorry = true}) unconditionally formalizes the complete chain from \code{UnramifiedRing} through OpenAI~\cite[Appendix~D.4]{Ope26ETH} Theorem~D.1 ($p = 2, r = 64$) and the $6.00\,d$ Fourier-Carry $\BTN$ to deterministic $2^{O(d/\sqrt{\log_2 d})}$-time, polynomial-space integer factoring. All four headline kernel theorems hold with zero placeholders and zero external assumptions:
+Our standalone Lean~4.36.0 repository \code{unconditional-subexp-factoring-lean} (public release \code{v1.0.2} at \url{https://github.com/jonashertner/unconditional-subexp-factoring-lean}; $17$ Lean files, $19{,}223$ LOC, $6{,}638$ build jobs, \code{warningAsError = true}, \code{autoImplicit = false}, \code{warn.sorry = true}) unconditionally formalizes the complete chain from \code{UnramifiedRing} through OpenAI~\cite[Appendix~D.4]{Ope26ETH} Theorem~D.1 ($p = 2, r = 64$) and the $6.00\,d$ Fourier-Carry $\BTN$ to deterministic $2^{O(d/\sqrt{\log_2 d})}$-time, polynomial-space integer factoring. All four headline kernel theorems hold with zero placeholders and zero external assumptions:
 
 \begin{theorem}[Lean~4 Headlines in \code{ThmD1Main} and \code{UnconditionalFactoring}]
 \label{thm:lean-headlines}
@@ -891,7 +891,7 @@ To combine mathematical transparency with rigorous complexity accounting, every 
 \subsection{Complete \texorpdfstring{$17$-File}{17-File} Module Map and Kernel Axiom Audit}
 \label{sec:module-map}
 
-Table~\ref{tab:lean-map} inventories all $17$ files ($19{,}223$ LOC) of \code{unconditional-\allowbreak subexp-\allowbreak factoring-\allowbreak lean} (release \code{v1.0.0} at \url{https://github.com/jonashertner/unconditional-subexp-factoring-lean}). Running \code{lake build} completes $6{,}638$ jobs with zero warnings, and running \code{\#print axioms} across all $47$ flagship theorems in the repository returns strictly a subset of \code{[propext, Classical.choice, Quot.sound]}, with zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native\ub decide}, \code{unsafe}, \code{implemented\ub by}, \code{@[extern]}, \code{maxHeartbeats}, or \code{set\ub option}. Concrete non-degenerate intended-domain \code{private example} witnesses are included in-file across all core modules (including \code{recGuard} at $s_0$, \code{contractBTN} on a $2$-edge matching, \code{fourierCarryFactorBTN} on $N = 15$, and \code{deterministicFactor} on $N = 15$ and $N = 7$).
+Table~\ref{tab:lean-map} inventories all $17$ files ($19{,}223$ LOC) of \code{unconditional-\allowbreak subexp-\allowbreak factoring-\allowbreak lean} (release \code{v1.0.2} at \url{https://github.com/jonashertner/unconditional-subexp-factoring-lean}). Running \code{lake build} completes $6{,}638$ jobs with zero warnings, and running \code{\#print axioms} across all $47$ flagship theorems in the repository returns strictly a subset of \code{[propext, Classical.choice, Quot.sound]}, with zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native\ub decide}, \code{unsafe}, \code{implemented\ub by}, \code{@[extern]}, \code{maxHeartbeats}, or \code{set\ub option}. Concrete non-degenerate intended-domain \code{private example} witnesses are included in-file across all core modules (including \code{recGuard} at $s_0$, \code{contractBTN} on a $2$-edge matching, \code{fourierCarryFactorBTN} on $N = 15$, and \code{deterministicFactor} on $N = 15$ and $N = 7$).
 
 \begin{table}[htbp]
 \centering
